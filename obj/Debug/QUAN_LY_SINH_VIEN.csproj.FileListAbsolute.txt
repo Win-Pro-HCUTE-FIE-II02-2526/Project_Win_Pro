@@ -20,3 +20,4 @@ D:\Window_Progamming\QUAN_LY_SINH_VIEN\QUAN_LY_SINH_VIEN\obj\Debug\QUAN_LY_SINH_
 D:\Window_Progamming\QUAN_LY_SINH_VIEN\QUAN_LY_SINH_VIEN\obj\Debug\QUAN_LY_SINH_VIEN.f_AddStudent.resources
 D:\Window_Progamming\QUAN_LY_SINH_VIEN\QUAN_LY_SINH_VIEN\obj\Debug\QUAN_LY_SINH_VIEN.f_EditStudent.resources
 D:\Window_Progamming\QUAN_LY_SINH_VIEN\QUAN_LY_SINH_VIEN\obj\Debug\QUAN_LY_SINH_VIEN.uc_CourseManage.resources
+D:\Window_Progamming\QUAN_LY_SINH_VIEN\QUAN_LY_SINH_VIEN\obj\Debug\QUAN_LY_SINH_VIEN.uc_CourseRegister.resources

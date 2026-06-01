@@ -102,7 +102,14 @@ namespace QUAN_LY_SINH_VIEN
             lbl_TitleHeader.Text = "QUẢN LÝ TÀI KHOẢN HỆ THỐNG";
             // LoadUserControlIntoContainer(new uc_AccountManage());
         }
+        private void btn_CourseRegister_Click (object sender, EventArgs e)
+        {
+            // Cập nhật dòng chữ tiêu đề Header hệ thống
+            lbl_TitleHeader.Text = "ĐĂNG KÝ HỌC PHẦN TÍN CHỈ";
 
+            // KÍCH HOẠT: Tạo mảnh ghép Đăng ký môn và nhúng trực tiếp vào Panel vùng chứa trung tâm f_main
+            LoadUserControlIntoContainer(new uc_CourseRegister());
+        }
         private void btn_Logout_Click(object sender, EventArgs e)
         {
             DialogResult confirm = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất khỏi hệ thống?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -114,6 +121,11 @@ namespace QUAN_LY_SINH_VIEN
                 loginForm.ShowDialog();
                 this.Close();
             }
+        }
+
+        private void btn_RegisterCourse_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

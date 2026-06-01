@@ -42,6 +42,7 @@
             this.lbl_CurrentUserName = new System.Windows.Forms.Label();
             this.lbl_TitleHeader = new System.Windows.Forms.Label();
             this.pnl_MainContainer = new Guna.UI2.WinForms.Guna2Panel();
+            this.btn_CourseRegister = new Guna.UI2.WinForms.Guna2Button();
             this.pnl_Sidebar.SuspendLayout();
             this.pnl_Logo.SuspendLayout();
             this.pnl_Header.SuspendLayout();
@@ -50,6 +51,7 @@
             // pnl_Sidebar
             // 
             this.pnl_Sidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(115)))), ((int)(((byte)(232)))));
+            this.pnl_Sidebar.Controls.Add(this.btn_CourseRegister);
             this.pnl_Sidebar.Controls.Add(this.btn_Logout);
             this.pnl_Sidebar.Controls.Add(this.btn_AccountManage);
             this.pnl_Sidebar.Controls.Add(this.btn_ScoreManage);
@@ -60,7 +62,7 @@
             this.pnl_Sidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnl_Sidebar.Location = new System.Drawing.Point(0, 0);
             this.pnl_Sidebar.Name = "pnl_Sidebar";
-            this.pnl_Sidebar.Size = new System.Drawing.Size(250, 650);
+            this.pnl_Sidebar.Size = new System.Drawing.Size(250, 836);
             this.pnl_Sidebar.TabIndex = 0;
             // 
             // btn_Logout
@@ -75,7 +77,7 @@
             this.btn_Logout.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(83)))), ((int)(((byte)(79)))));
             this.btn_Logout.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btn_Logout.ForeColor = System.Drawing.Color.White;
-            this.btn_Logout.Location = new System.Drawing.Point(12, 593);
+            this.btn_Logout.Location = new System.Drawing.Point(12, 779);
             this.btn_Logout.Name = "btn_Logout";
             this.btn_Logout.Size = new System.Drawing.Size(226, 45);
             this.btn_Logout.TabIndex = 6;
@@ -94,7 +96,7 @@
             this.btn_AccountManage.Font = new System.Drawing.Font("Segoe UI Semibold", 11F);
             this.btn_AccountManage.ForeColor = System.Drawing.Color.White;
             this.btn_AccountManage.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(237)))));
-            this.btn_AccountManage.Location = new System.Drawing.Point(0, 310);
+            this.btn_AccountManage.Location = new System.Drawing.Point(3, 371);
             this.btn_AccountManage.Name = "btn_AccountManage";
             this.btn_AccountManage.Size = new System.Drawing.Size(250, 50);
             this.btn_AccountManage.TabIndex = 5;
@@ -115,7 +117,7 @@
             this.btn_ScoreManage.Font = new System.Drawing.Font("Segoe UI Semibold", 11F);
             this.btn_ScoreManage.ForeColor = System.Drawing.Color.White;
             this.btn_ScoreManage.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(237)))));
-            this.btn_ScoreManage.Location = new System.Drawing.Point(0, 255);
+            this.btn_ScoreManage.Location = new System.Drawing.Point(3, 315);
             this.btn_ScoreManage.Name = "btn_ScoreManage";
             this.btn_ScoreManage.Size = new System.Drawing.Size(250, 50);
             this.btn_ScoreManage.TabIndex = 4;
@@ -217,7 +219,7 @@
             this.pnl_Header.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnl_Header.Location = new System.Drawing.Point(250, 0);
             this.pnl_Header.Name = "pnl_Header";
-            this.pnl_Header.Size = new System.Drawing.Size(850, 65);
+            this.pnl_Header.Size = new System.Drawing.Size(1096, 65);
             this.pnl_Header.TabIndex = 1;
             // 
             // lbl_Role
@@ -225,7 +227,7 @@
             this.lbl_Role.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lbl_Role.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_Role.ForeColor = System.Drawing.Color.Gray;
-            this.lbl_Role.Location = new System.Drawing.Point(630, 35);
+            this.lbl_Role.Location = new System.Drawing.Point(876, 35);
             this.lbl_Role.Name = "lbl_Role";
             this.lbl_Role.Size = new System.Drawing.Size(200, 20);
             this.lbl_Role.TabIndex = 2;
@@ -237,7 +239,7 @@
             this.lbl_CurrentUserName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lbl_CurrentUserName.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold);
             this.lbl_CurrentUserName.ForeColor = System.Drawing.Color.Black;
-            this.lbl_CurrentUserName.Location = new System.Drawing.Point(630, 12);
+            this.lbl_CurrentUserName.Location = new System.Drawing.Point(876, 12);
             this.lbl_CurrentUserName.Name = "lbl_CurrentUserName";
             this.lbl_CurrentUserName.Size = new System.Drawing.Size(200, 25);
             this.lbl_CurrentUserName.TabIndex = 1;
@@ -258,17 +260,37 @@
             // pnl_MainContainer
             // 
             this.pnl_MainContainer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(246)))), ((int)(((byte)(250)))));
-            this.pnl_MainContainer.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnl_MainContainer.Location = new System.Drawing.Point(250, 65);
+            this.pnl_MainContainer.Location = new System.Drawing.Point(256, 71);
             this.pnl_MainContainer.Name = "pnl_MainContainer";
-            this.pnl_MainContainer.Size = new System.Drawing.Size(850, 585);
+            this.pnl_MainContainer.Size = new System.Drawing.Size(1078, 753);
             this.pnl_MainContainer.TabIndex = 2;
+            // 
+            // btn_CourseRegister
+            // 
+            this.btn_CourseRegister.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(71)))), ((int)(((byte)(161)))));
+            this.btn_CourseRegister.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_CourseRegister.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btn_CourseRegister.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btn_CourseRegister.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btn_CourseRegister.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btn_CourseRegister.FillColor = System.Drawing.Color.Transparent;
+            this.btn_CourseRegister.Font = new System.Drawing.Font("Segoe UI Semibold", 11F);
+            this.btn_CourseRegister.ForeColor = System.Drawing.Color.White;
+            this.btn_CourseRegister.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(237)))));
+            this.btn_CourseRegister.Location = new System.Drawing.Point(3, 259);
+            this.btn_CourseRegister.Name = "btn_CourseRegister";
+            this.btn_CourseRegister.Size = new System.Drawing.Size(250, 50);
+            this.btn_CourseRegister.TabIndex = 7;
+            this.btn_CourseRegister.Text = "💼 Đăng ký học phần";
+            this.btn_CourseRegister.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btn_CourseRegister.TextOffset = new System.Drawing.Point(15, 0);
+            this.btn_CourseRegister.Click += new System.EventHandler(this.btn_CourseRegister_Click);
             // 
             // f_main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1100, 650);
+            this.ClientSize = new System.Drawing.Size(1346, 836);
             this.Controls.Add(this.pnl_MainContainer);
             this.Controls.Add(this.pnl_Header);
             this.Controls.Add(this.pnl_Sidebar);
@@ -300,5 +322,6 @@
         private System.Windows.Forms.Label lbl_Role;
         private System.Windows.Forms.Label lbl_CurrentUserName;
         private Guna.UI2.WinForms.Guna2Panel pnl_MainContainer;
+        private Guna.UI2.WinForms.Guna2Button btn_CourseRegister;
     }
 }

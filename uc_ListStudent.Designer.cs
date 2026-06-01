@@ -53,7 +53,7 @@
             this.btn_Reload.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(108)))), ((int)(((byte)(117)))), ((int)(((byte)(125)))));
             this.btn_Reload.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
             this.btn_Reload.ForeColor = System.Drawing.Color.White;
-            this.btn_Reload.Location = new System.Drawing.Point(445, 15);
+            this.btn_Reload.Location = new System.Drawing.Point(552, 15);
             this.btn_Reload.Name = "btn_Reload";
             this.btn_Reload.Size = new System.Drawing.Size(120, 36);
             this.btn_Reload.TabIndex = 1;
@@ -73,7 +73,7 @@
             this.btn_Delete.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(53)))), ((int)(((byte)(69)))));
             this.btn_Delete.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
             this.btn_Delete.ForeColor = System.Drawing.Color.White;
-            this.btn_Delete.Location = new System.Drawing.Point(835, 15);
+            this.btn_Delete.Location = new System.Drawing.Point(942, 15);
             this.btn_Delete.Name = "btn_Delete";
             this.btn_Delete.Size = new System.Drawing.Size(120, 36);
             this.btn_Delete.TabIndex = 4;
@@ -93,7 +93,7 @@
             this.btn_Edit.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
             this.btn_Edit.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
             this.btn_Edit.ForeColor = System.Drawing.Color.Black;
-            this.btn_Edit.Location = new System.Drawing.Point(705, 15);
+            this.btn_Edit.Location = new System.Drawing.Point(812, 15);
             this.btn_Edit.Name = "btn_Edit";
             this.btn_Edit.Size = new System.Drawing.Size(120, 36);
             this.btn_Edit.TabIndex = 3;
@@ -154,7 +154,7 @@
             this.dgvStudents.RowHeadersVisible = false;
             this.dgvStudents.RowHeadersWidth = 51;
             this.dgvStudents.RowTemplate.Height = 35;
-            this.dgvStudents.Size = new System.Drawing.Size(940, 495);
+            this.dgvStudents.Size = new System.Drawing.Size(1047, 671);
             this.dgvStudents.TabIndex = 5;
             this.dgvStudents.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White;
             this.dgvStudents.ThemeStyle.AlternatingRowsStyle.Font = null;
@@ -191,7 +191,7 @@
             this.btn_Add.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(167)))), ((int)(((byte)(69)))));
             this.btn_Add.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
             this.btn_Add.ForeColor = System.Drawing.Color.White;
-            this.btn_Add.Location = new System.Drawing.Point(575, 15);
+            this.btn_Add.Location = new System.Drawing.Point(682, 15);
             this.btn_Add.Name = "btn_Add";
             this.btn_Add.Size = new System.Drawing.Size(120, 36);
             this.btn_Add.TabIndex = 2;
@@ -210,7 +210,7 @@
             this.Controls.Add(this.btn_Delete);
             this.Controls.Add(this.btn_Reload);
             this.Name = "uc_ListStudent";
-            this.Size = new System.Drawing.Size(971, 577);
+            this.Size = new System.Drawing.Size(1078, 753);
             this.Load += new System.EventHandler(this.uc_ListStudent_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvStudents)).EndInit();
             this.ResumeLayout(false);

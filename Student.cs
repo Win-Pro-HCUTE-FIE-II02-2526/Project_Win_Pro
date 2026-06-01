@@ -180,4 +180,88 @@ public class Student
         finally { db.closeConnection(); }
         return dt;
     }
+    public bool RegisterCourse(int mssv, string mamh)
+    {
+        My_DB db = new My_DB();
+        try
+        {
+            db.openConnection();
+            string query = "INSERT INTO DKMH (MSSV, MaMH) VALUES (@mssv, @mamh)";
+            using (SqlCommand cmd = new SqlCommand(query, db.getConnection))
+            {
+                cmd.Parameters.AddWithValue("@mssv", mssv);
+                cmd.Parameters.AddWithValue("@mamh", mamh);
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+        catch
+        {
+            return false;
+        }
+        finally { db.closeConnection(); }
+    }
+
+    public bool UnregisterCourse(int mssv, string mamh)
+    {
+        My_DB db = new My_DB();
+        try
+        {
+            db.openConnection();
+            string query = "DELETE FROM DKMH WHERE MSSV = @mssv AND MaMH = @mamh";
+            using (SqlCommand cmd = new SqlCommand(query, db.getConnection))
+            {
+                cmd.Parameters.AddWithValue("@mssv", mssv);
+                cmd.Parameters.AddWithValue("@mamh", mamh);
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+        catch { return false; }
+        finally { db.closeConnection(); }
+    }
+
+    public int GetTotalRegisteredCredits(int mssv)
+    {
+        My_DB db = new My_DB();
+        // Câu lệnh SQL lấy tổng số tín chỉ từ các môn học đã chọn trong bảng DKMH
+        string query = "SELECT ISNULL(SUM(c.SoTC), 0) FROM DKMH d JOIN Course c ON d.MaMH = c.MaMH WHERE d.MSSV = @mssv";
+        try
+        {
+            db.openConnection();
+            using (SqlCommand cmd = new SqlCommand(query, db.getConnection))
+            {
+                cmd.Parameters.AddWithValue("@mssv", mssv);
+                return (int)cmd.ExecuteScalar(); // Trả về con số tổng duy nhất kiểu int
+            }
+        }
+        catch
+        {
+            return 0;
+        }
+        finally
+        {
+            db.closeConnection();
+        }
+    }
+    public DataTable GetRegisteredCourses(int mssv)
+    {
+        My_DB db = new My_DB();
+        DataTable dt = new DataTable();
+        string query = "SELECT d.MaMH AS [Mã MH], c.TenMH AS [Tên môn học], c.SoTC AS [Số tín chỉ] " +
+                       "FROM DKMH d JOIN Course c ON d.MaMH = c.MaMH WHERE d.MSSV = @mssv";
+        try
+        {
+            db.openConnection();
+            using (SqlCommand cmd = new SqlCommand(query, db.getConnection))
+            {
+                cmd.Parameters.AddWithValue("@mssv", mssv);
+                using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                {
+                    adapter.Fill(dt);
+                }
+            }
+        }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex.Message); }
+        finally { db.closeConnection(); }
+        return dt;
+    }
 }

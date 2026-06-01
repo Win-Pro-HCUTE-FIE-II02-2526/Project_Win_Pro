@@ -113,6 +113,32 @@ public class Course
             }
         }
         finally { db.closeConnection(); }
+
+        return dt;
+    }
+    public static DataTable GetClassesByCourse(string maMH)
+    {
+        DataTable dt = new DataTable();
+        dt.Columns.Add("Nhóm lớp", typeof(string));
+        dt.Columns.Add("Số SV tối đa", typeof(int));
+        dt.Columns.Add("Số SV đăng ký", typeof(int));
+        dt.Columns.Add("Ngày học", typeof(string));
+        dt.Columns.Add("Tiết", typeof(string));
+        dt.Columns.Add("Phòng", typeof(string));
+        dt.Columns.Add("Cơ sở", typeof(int));
+
+        // Sinh dữ liệu mẫu tương tự ảnh chụp thực tế hệ thống của bạn để test chức năng công nghệ
+        if (maMH == "001001" || maMH.Contains("MH01"))
+        {
+            dt.Rows.Add("A02", 150, 137, "Thứ 2 / Thứ 5", "7 8 9 / 7 8 9 10", "303C5 / 401C5", 1);
+            dt.Rows.Add("A10", 150, 139, "Thứ 2 / Thứ 5", "1 2 3 / 1 2 3 4", "305B1 / 305B1", 1);
+            dt.Rows.Add("TT01", 90, 49, "Thứ 2 / Thứ 6", "4 5 6 / 1 2 3 4", "306B1 / 208B1", 1);
+        }
+        else
+        {
+            dt.Rows.Add("A01", 120, 95, "Thứ 3", "1 2 3 4", "202A1", 1);
+            dt.Rows.Add("A02", 120, 112, "Thứ 4", "5 6 7 8", "404B1", 1);
+        }
         return dt;
     }
 }

@@ -80,7 +80,7 @@
             this.dgvCourses.RowHeadersVisible = false;
             this.dgvCourses.RowHeadersWidth = 51;
             this.dgvCourses.RowTemplate.Height = 35;
-            this.dgvCourses.Size = new System.Drawing.Size(550, 535);
+            this.dgvCourses.Size = new System.Drawing.Size(657, 711);
             this.dgvCourses.TabIndex = 9;
             this.dgvCourses.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White;
             this.dgvCourses.ThemeStyle.AlternatingRowsStyle.Font = null;
@@ -266,7 +266,7 @@
             this.Controls.Add(this.txb_MaMH);
             this.Controls.Add(this.dgvCourses);
             this.Name = "uc_CourseManage";
-            this.Size = new System.Drawing.Size(971, 577);
+            this.Size = new System.Drawing.Size(1078, 753);
             this.Load += new System.EventHandler(this.uc_CourseManage_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvCourses)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nud_SoTC)).EndInit();
