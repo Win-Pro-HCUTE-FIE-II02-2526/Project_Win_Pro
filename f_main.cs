@@ -1,0 +1,119 @@
+﻿using System;
+using System.Windows.Forms;
+
+namespace QUAN_LY_SINH_VIEN
+{
+    public partial class f_main : Form
+    {
+        private int position;
+        private string currentUsername;
+        private string currentUserEmail;
+
+        public f_main()
+        {
+            InitializeComponent();
+        }
+
+        // ĐÃ NÂNG CẤP: Nhận đầy đủ bộ thông tin phiên làm việc từ Form Login truyền sang
+        public f_main(int pos, string username, string email)
+        {
+            InitializeComponent();
+            this.position = pos;
+            this.currentUsername = username;
+            this.currentUserEmail = email;
+        }
+
+        private void f_main_Load(object sender, EventArgs e)
+        {
+            // ÉP HIỂN THỊ TRỰC TIẾP: Tránh việc bộ nhớ đệm cache của Designer đè chữ "Đang tải..."
+            lbl_CurrentUserName.Text = "Xin chào, " + this.currentUsername;
+
+            // Phân quyền hệ thống và gán nhãn vai trò tương ứng
+            if (position == 0)
+            {
+                lbl_Role.Text = "Vai trò: Quản trị viên (Admin)";
+            }
+            else if (position == 1)
+            {
+                lbl_Role.Text = "Vai trò: Sinh viên (Student)";
+
+                // Giới hạn tính năng
+                btn_AccountManage.Visible = false;
+                btn_ScoreManage.Text = "📝 Xem điểm cá nhân";
+            }
+            else if (position == 2)
+            {
+                lbl_Role.Text = "Vai trò: Nhân sự (HR)";
+                btn_AccountManage.Visible = false;
+            }
+
+            // Nạp phân hệ đầu tiên lên vùng chứa trung tâm
+            ShowStudentListSection();
+        }
+
+        private void LoadUserControlIntoContainer(UserControl uc)
+        {
+            if (pnl_MainContainer.Controls.Count > 0)
+            {
+                foreach (Control ctrl in pnl_MainContainer.Controls)
+                {
+                    ctrl.Dispose();
+                }
+                pnl_MainContainer.Controls.Clear();
+            }
+
+            uc.Dock = DockStyle.Fill;
+            pnl_MainContainer.Controls.Add(uc);
+            uc.BringToFront();
+        }
+
+        private void ShowStudentListSection()
+        {
+            lbl_TitleHeader.Text = "QUẢN LÝ SINH VIÊN";
+            uc_ListStudent ucStudent = new uc_ListStudent();
+            LoadUserControlIntoContainer(ucStudent);
+        }
+
+        private void btn_StudentManage_Click(object sender, EventArgs e)
+        {
+            ShowStudentListSection();
+        }
+
+        private void btn_Dashboard_Click(object sender, EventArgs e)
+        {
+            lbl_TitleHeader.Text = "TỔNG QUAN HỆ THỐNG";
+            // LoadUserControlIntoContainer(new uc_Dashboard());
+        }
+
+        private void btn_CourseManage_Click(object sender, EventArgs e)
+        {
+            lbl_TitleHeader.Text = "QUẢN LÝ MÔN HỌC";
+            LoadUserControlIntoContainer(new uc_CourseManage());
+        }
+
+        private void btn_ScoreManage_Click(object sender, EventArgs e)
+        {
+            lbl_TitleHeader.Text = "QUẢN LÝ ĐIỂM SỐ";
+            // LoadUserControlIntoContainer(new uc_ScoreManage());
+        }
+
+        private void btn_AccountManage_Click(object sender, EventArgs e)
+        {
+            lbl_TitleHeader.Text = "QUẢN LÝ TÀI KHOẢN HỆ THỐNG";
+            // LoadUserControlIntoContainer(new uc_AccountManage());
+        }
+
+        private void btn_Logout_Click(object sender, EventArgs e)
+        {
+            DialogResult confirm = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất khỏi hệ thống?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (confirm == DialogResult.Yes)
+            {
+                Globals.ClearSession();
+                this.Hide();
+                Login loginForm = new Login();
+                loginForm.ShowDialog();
+                this.Close();
+            }
+        }
+    }
+}
