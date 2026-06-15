@@ -1,4 +1,4 @@
-﻿namespace QUAN_LY_SINH_VIEN
+namespace QUAN_LY_SINH_VIEN
 {
     partial class f_main
     {
@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             this.pnl_Sidebar = new Guna.UI2.WinForms.Guna2Panel();
+            this.btn_Request = new Guna.UI2.WinForms.Guna2Button();
+            this.btn_ClassManagement = new Guna.UI2.WinForms.Guna2Button();
+            this.btn_CourseRegister = new Guna.UI2.WinForms.Guna2Button();
             this.btn_Logout = new Guna.UI2.WinForms.Guna2Button();
             this.btn_AccountManage = new Guna.UI2.WinForms.Guna2Button();
             this.btn_ScoreManage = new Guna.UI2.WinForms.Guna2Button();
@@ -42,7 +45,6 @@
             this.lbl_CurrentUserName = new System.Windows.Forms.Label();
             this.lbl_TitleHeader = new System.Windows.Forms.Label();
             this.pnl_MainContainer = new Guna.UI2.WinForms.Guna2Panel();
-            this.btn_CourseRegister = new Guna.UI2.WinForms.Guna2Button();
             this.pnl_Sidebar.SuspendLayout();
             this.pnl_Logo.SuspendLayout();
             this.pnl_Header.SuspendLayout();
@@ -51,6 +53,8 @@
             // pnl_Sidebar
             // 
             this.pnl_Sidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(115)))), ((int)(((byte)(232)))));
+            this.pnl_Sidebar.Controls.Add(this.btn_Request);
+            this.pnl_Sidebar.Controls.Add(this.btn_ClassManagement);
             this.pnl_Sidebar.Controls.Add(this.btn_CourseRegister);
             this.pnl_Sidebar.Controls.Add(this.btn_Logout);
             this.pnl_Sidebar.Controls.Add(this.btn_AccountManage);
@@ -64,6 +68,69 @@
             this.pnl_Sidebar.Name = "pnl_Sidebar";
             this.pnl_Sidebar.Size = new System.Drawing.Size(250, 836);
             this.pnl_Sidebar.TabIndex = 0;
+            // 
+            // btn_Request
+            // 
+            this.btn_Request.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(71)))), ((int)(((byte)(161)))));
+            this.btn_Request.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Request.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btn_Request.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btn_Request.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btn_Request.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btn_Request.FillColor = System.Drawing.Color.Transparent;
+            this.btn_Request.Font = new System.Drawing.Font("Segoe UI Semibold", 11F);
+            this.btn_Request.ForeColor = System.Drawing.Color.White;
+            this.btn_Request.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(237)))));
+            this.btn_Request.Location = new System.Drawing.Point(0, 483);
+            this.btn_Request.Name = "btn_Request";
+            this.btn_Request.Size = new System.Drawing.Size(250, 50);
+            this.btn_Request.TabIndex = 9;
+            this.btn_Request.Text = " ✔️ Quản lý Yêu Cầu";
+            this.btn_Request.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btn_Request.TextOffset = new System.Drawing.Point(15, 0);
+            this.btn_Request.Click += new System.EventHandler(this.btn_Request_Click);
+            // 
+            // btn_ClassManagement
+            // 
+            this.btn_ClassManagement.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(71)))), ((int)(((byte)(161)))));
+            this.btn_ClassManagement.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_ClassManagement.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btn_ClassManagement.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btn_ClassManagement.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btn_ClassManagement.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btn_ClassManagement.FillColor = System.Drawing.Color.Transparent;
+            this.btn_ClassManagement.Font = new System.Drawing.Font("Segoe UI Semibold", 11F);
+            this.btn_ClassManagement.ForeColor = System.Drawing.Color.White;
+            this.btn_ClassManagement.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(237)))));
+            this.btn_ClassManagement.Location = new System.Drawing.Point(3, 427);
+            this.btn_ClassManagement.Name = "btn_ClassManagement";
+            this.btn_ClassManagement.Size = new System.Drawing.Size(250, 50);
+            this.btn_ClassManagement.TabIndex = 8;
+            this.btn_ClassManagement.Text = "🚪 Quản lý lớp học";
+            this.btn_ClassManagement.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btn_ClassManagement.TextOffset = new System.Drawing.Point(15, 0);
+            this.btn_ClassManagement.Click += new System.EventHandler(this.btn_ClassManagement_Click);
+            // 
+            // btn_CourseRegister
+            // 
+            this.btn_CourseRegister.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(71)))), ((int)(((byte)(161)))));
+            this.btn_CourseRegister.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_CourseRegister.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btn_CourseRegister.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btn_CourseRegister.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btn_CourseRegister.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btn_CourseRegister.FillColor = System.Drawing.Color.Transparent;
+            this.btn_CourseRegister.Font = new System.Drawing.Font("Segoe UI Semibold", 11F);
+            this.btn_CourseRegister.ForeColor = System.Drawing.Color.White;
+            this.btn_CourseRegister.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(237)))));
+            this.btn_CourseRegister.Location = new System.Drawing.Point(3, 259);
+            this.btn_CourseRegister.Name = "btn_CourseRegister";
+            this.btn_CourseRegister.Size = new System.Drawing.Size(250, 50);
+            this.btn_CourseRegister.TabIndex = 7;
+            this.btn_CourseRegister.Text = "💼 Đăng ký học phần";
+            this.btn_CourseRegister.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btn_CourseRegister.TextOffset = new System.Drawing.Point(15, 0);
+            this.btn_CourseRegister.Click += new System.EventHandler(this.btn_CourseRegister_Click);
             // 
             // btn_Logout
             // 
@@ -265,27 +332,6 @@
             this.pnl_MainContainer.Size = new System.Drawing.Size(1078, 753);
             this.pnl_MainContainer.TabIndex = 2;
             // 
-            // btn_CourseRegister
-            // 
-            this.btn_CourseRegister.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(71)))), ((int)(((byte)(161)))));
-            this.btn_CourseRegister.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btn_CourseRegister.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btn_CourseRegister.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btn_CourseRegister.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btn_CourseRegister.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btn_CourseRegister.FillColor = System.Drawing.Color.Transparent;
-            this.btn_CourseRegister.Font = new System.Drawing.Font("Segoe UI Semibold", 11F);
-            this.btn_CourseRegister.ForeColor = System.Drawing.Color.White;
-            this.btn_CourseRegister.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(237)))));
-            this.btn_CourseRegister.Location = new System.Drawing.Point(3, 259);
-            this.btn_CourseRegister.Name = "btn_CourseRegister";
-            this.btn_CourseRegister.Size = new System.Drawing.Size(250, 50);
-            this.btn_CourseRegister.TabIndex = 7;
-            this.btn_CourseRegister.Text = "💼 Đăng ký học phần";
-            this.btn_CourseRegister.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btn_CourseRegister.TextOffset = new System.Drawing.Point(15, 0);
-            this.btn_CourseRegister.Click += new System.EventHandler(this.btn_CourseRegister_Click);
-            // 
             // f_main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -297,6 +343,7 @@
             this.Name = "f_main";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Hệ thống Quản lý Sinh viên - HCMUTE";
+            this.Load += new System.EventHandler(this.f_main_Load);
             this.pnl_Sidebar.ResumeLayout(false);
             this.pnl_Logo.ResumeLayout(false);
             this.pnl_Logo.PerformLayout();
@@ -323,5 +370,7 @@
         private System.Windows.Forms.Label lbl_CurrentUserName;
         private Guna.UI2.WinForms.Guna2Panel pnl_MainContainer;
         private Guna.UI2.WinForms.Guna2Button btn_CourseRegister;
+        private Guna.UI2.WinForms.Guna2Button btn_ClassManagement;
+        private Guna.UI2.WinForms.Guna2Button btn_Request;
     }
 }

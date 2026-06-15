@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Forms;
 
 namespace QUAN_LY_SINH_VIEN
@@ -40,11 +40,19 @@ namespace QUAN_LY_SINH_VIEN
                 // Giới hạn tính năng
                 btn_AccountManage.Visible = false;
                 btn_ScoreManage.Text = "📝 Xem điểm cá nhân";
+
+                // Đẩy các nút phía dưới lên để lấp khoảng trống
+                btn_ClassManagement.Top = 371;
+                btn_Request.Top = 427;
             }
             else if (position == 2)
             {
                 lbl_Role.Text = "Vai trò: Nhân sự (HR)";
                 btn_AccountManage.Visible = false;
+
+                // Đẩy các nút phía dưới lên để lấp khoảng trống
+                btn_ClassManagement.Top = 371;
+                btn_Request.Top = 427;
             }
 
             // Nạp phân hệ đầu tiên lên vùng chứa trung tâm
@@ -126,6 +134,29 @@ namespace QUAN_LY_SINH_VIEN
         private void btn_RegisterCourse_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btn_ClassManagement_Click(object sender, EventArgs e)
+        {
+            lbl_TitleHeader.Text = "QUẢN LÝ LỚP HỌC";
+            LoadUserControlIntoContainer(new UC_ClassroomManage());
+        }
+
+        private void btn_Request_Click(object sender, EventArgs e)
+        {
+            // Phân quyền: Admin thấy form duyệt, Sinh viên thấy form gửi
+            if (this.position == 0)
+            {
+                // Admin → Mở form quản lý request
+                lbl_TitleHeader.Text = "QUẢN LÝ YÊU CẦU SINH VIÊN";
+                LoadUserControlIntoContainer(new uc_AdminRequest());
+            }
+            else
+            {
+                // Sinh viên → Mở form gửi request
+                lbl_TitleHeader.Text = "GỬI YÊU CẦU";
+                LoadUserControlIntoContainer(new uc_StudentRequest());
+            }
         }
     }
 }

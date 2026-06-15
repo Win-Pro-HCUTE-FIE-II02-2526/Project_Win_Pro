@@ -9,7 +9,7 @@ namespace QUAN_LY_SINH_VIEN
 {
     internal class My_DB
     {
-        public SqlConnection conn = new SqlConnection(@"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=My_DB;Integrated Security=True;Connect Timeout=30;");
+        public SqlConnection conn = new SqlConnection(@"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=MyDB;Integrated Security=True;Connect Timeout=30;");
         public SqlConnection getConnection
         {
             get

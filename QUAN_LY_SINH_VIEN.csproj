@@ -52,6 +52,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Classroom.cs" />
     <Compile Include="Course.cs" />
     <Compile Include="f_AddStudent.cs">
       <SubType>Form</SubType>
@@ -105,7 +106,20 @@
     <Compile Include="My_DB.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Request.cs" />
     <Compile Include="Student.cs" />
+    <Compile Include="uc_AdminRequest.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="uc_AdminRequest.Designer.cs">
+      <DependentUpon>uc_AdminRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UC_ClassroomManage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UC_ClassroomManage.Designer.cs">
+      <DependentUpon>UC_ClassroomManage.cs</DependentUpon>
+    </Compile>
     <Compile Include="uc_CourseManage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -129,6 +143,12 @@
     </Compile>
     <Compile Include="uc_ListStudent.Designer.cs">
       <DependentUpon>uc_ListStudent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UC_StudentRequest.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UC_StudentRequest.Designer.cs">
+      <DependentUpon>UC_StudentRequest.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="f_AddStudent.resx">
       <DependentUpon>f_AddStudent.cs</DependentUpon>
@@ -164,6 +184,12 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="uc_AdminRequest.resx">
+      <DependentUpon>uc_AdminRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UC_ClassroomManage.resx">
+      <DependentUpon>UC_ClassroomManage.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="uc_CourseManage.resx">
       <DependentUpon>uc_CourseManage.cs</DependentUpon>
     </EmbeddedResource>
@@ -172,6 +198,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="uc_ListStudent.resx">
       <DependentUpon>uc_ListStudent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UC_StudentRequest.resx">
+      <DependentUpon>UC_StudentRequest.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
