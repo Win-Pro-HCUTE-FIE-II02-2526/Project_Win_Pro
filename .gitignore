@@ -1,0 +1,60 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build Results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bin/
+obj/
+
+# Visual Studio cache
+*.cache
+*.log
+
+# NuGet
+packages/
+!packages/build/
+*.nupkg
+
+# ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# SQL Server LocalDB
+*.mdf
+*.ldf
+
+# Backup files
+*.bak
+
+# Temporary files
+*.tmp
+*.temp
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Publish output
+publish/
+
+# Generated files
+Generated_Code/
+
+# Test Results
+TestResults/
+
+# Git merge files
+*.orig
