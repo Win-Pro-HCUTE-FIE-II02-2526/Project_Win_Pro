@@ -32,15 +32,33 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
   <ItemGroup>
+    <Reference Include="DocumentFormat.OpenXml, Version=3.1.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>packages\DocumentFormat.OpenXml.3.1.1\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml.Framework, Version=3.1.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>packages\DocumentFormat.OpenXml.Framework.3.1.1\lib\net46\DocumentFormat.OpenXml.Framework.dll</HintPath>
+    </Reference>
     <Reference Include="Guna.UI2, Version=2.0.4.7, Culture=neutral, PublicKeyToken=8b9d14aa5142e261, processorArchitecture=MSIL">
       <HintPath>..\packages\Guna.UI2.WinForms.2.0.4.7\lib\net472\Guna.UI2.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="MiniExcel, Version=1.44.1.0, Culture=neutral, PublicKeyToken=e7310002a53eac39, processorArchitecture=MSIL">
+      <HintPath>packages\MiniExcel.1.44.1\lib\net45\MiniExcel.dll</HintPath>
+    </Reference>
+    <Reference Include="MiniWord, Version=0.9.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\MiniWord.0.9.2\lib\net45\MiniWord.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Design" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Management" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -50,8 +68,11 @@
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Classroom.cs" />
+    <Compile Include="Contact.cs" />
     <Compile Include="Course.cs" />
     <Compile Include="f_AddStudent.cs">
       <SubType>Form</SubType>
@@ -96,6 +117,7 @@
       <DependentUpon>f_Register.cs</DependentUpon>
     </Compile>
     <Compile Include="Global.cs" />
+    <Compile Include="Group.cs" />
     <Compile Include="Login.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -105,7 +127,39 @@
     <Compile Include="My_DB.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Request.cs" />
     <Compile Include="Student.cs" />
+    <Compile Include="System\Windows\Forms\Font.cs" />
+    <Compile Include="uc_AdminApprove.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="uc_AdminApprove.Designer.cs">
+      <DependentUpon>uc_AdminApprove.cs</DependentUpon>
+    </Compile>
+    <Compile Include="uc_Assign.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="uc_Assign.Designer.cs">
+      <DependentUpon>uc_Assign.cs</DependentUpon>
+    </Compile>
+    <Compile Include="uc_Classroom.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="uc_Classroom.Designer.cs">
+      <DependentUpon>uc_Classroom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="uc_ClassroomInformation.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="uc_ClassroomInformation.Designer.cs">
+      <DependentUpon>uc_ClassroomInformation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="uc_Contact.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="uc_Contact.Designer.cs">
+      <DependentUpon>uc_Contact.cs</DependentUpon>
+    </Compile>
     <Compile Include="uc_CourseManage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -129,6 +183,18 @@
     </Compile>
     <Compile Include="uc_ListStudent.Designer.cs">
       <DependentUpon>uc_ListStudent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="uc_StudentRequest.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="uc_StudentRequest.Designer.cs">
+      <DependentUpon>uc_StudentRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="uc_StudentScore.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="uc_StudentScore.Designer.cs">
+      <DependentUpon>uc_StudentScore.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="f_AddStudent.resx">
       <DependentUpon>f_AddStudent.cs</DependentUpon>
@@ -164,15 +230,40 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="uc_AdminApprove.resx">
+      <DependentUpon>uc_AdminApprove.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="uc_Assign.resx">
+      <DependentUpon>uc_Assign.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="uc_Classroom.resx">
+      <DependentUpon>uc_Classroom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="uc_ClassroomInformation.resx">
+      <DependentUpon>uc_ClassroomInformation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="uc_Contact.resx">
+      <DependentUpon>uc_Contact.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="uc_CourseManage.resx">
       <DependentUpon>uc_CourseManage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="uc_CourseRegister.resx">
       <DependentUpon>uc_CourseRegister.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="uc_Dashboard.resx">
+      <DependentUpon>uc_Dashboard.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="uc_ListStudent.resx">
       <DependentUpon>uc_ListStudent.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="uc_StudentRequest.resx">
+      <DependentUpon>uc_StudentRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="uc_StudentScore.resx">
+      <DependentUpon>uc_StudentScore.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.manifest" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

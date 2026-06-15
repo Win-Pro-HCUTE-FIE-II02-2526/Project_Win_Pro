@@ -7,23 +7,23 @@ namespace QUAN_LY_SINH_VIEN
 {
     public static class Globals
     {
-        // ==========================================
-        // 1. CÁC THUỘC TÍNH LƯU THÔNG TIN PHIÊN ĐĂNG NHẬP (ĐÃ THÊM EMAIL)
-        // ==========================================
-        public static int GlobalUserID { get; private set; }
+        // =========================================================================
+        // 1. CÁC THUỘC TÍNH PHIÊN ĐĂNG NHẬP (ĐÃ CHUYỂN ROLE SANG KIỂU INT ĐỂ ĐỒNG BỘ)
+        // =========================================================================
+        public static int GlobalUserId { get; private set; }
         public static string GlobalUserName { get; private set; }
-        public static string GlobalRole { get; private set; }
-        public static string GlobalUserEmail { get; private set; } // Thêm thuộc tính lưu Email toàn cục
+        public static int GlobalUserRole { get; private set; } // Đã chuyển thành int (0: Admin, 1: Sinh viên, 2: HR)
+        public static string GlobalUserEmail { get; private set; }
 
         /// <summary>
-        /// Hàm thiết lập thông tin người dùng khi đăng nhập thành công (Đã đồng bộ 4 tham số)
+        /// Hàm thiết lập thông tin người dùng khi đăng nhập thành công
         /// </summary>
-        public static void SetGlobalUserInfo(int id, string username, string role, string email)
+        public static void SetGlobalUserInfo(int id, string username, int role, string email)
         {
-            GlobalUserID = id;
+            GlobalUserId = id;
             GlobalUserName = username;
-            GlobalRole = role;
-            GlobalUserEmail = email; // Lưu Email phiên làm việc
+            GlobalUserRole = role; // Đồng bộ kiểu dữ liệu số nguyên phân quyền
+            GlobalUserEmail = email;
         }
 
         /// <summary>
@@ -31,11 +31,15 @@ namespace QUAN_LY_SINH_VIEN
         /// </summary>
         public static void ClearSession()
         {
-            GlobalUserID = 0;
+            GlobalUserId = 0;
             GlobalUserName = string.Empty;
-            GlobalRole = string.Empty;
+            GlobalUserRole = 1; // Mặc định chuyển về Sinh viên khi thoát để bảo mật dữ liệu
             GlobalUserEmail = string.Empty;
         }
+
+        // =========================================================================
+        // 2. CƠ CHẾ TỰ ĐỘNG PHÁT SINH VÀ GỬI MÃ OTP QUA HỆ THỐNG EMAIL
+        // =========================================================================
         public static string SendOTPEmail(string targetEmail)
         {
             Random rand = new Random();
@@ -44,13 +48,13 @@ namespace QUAN_LY_SINH_VIEN
             try
             {
                 string senderEmail = "duongduyvinh206@gmail.com";
-                string appPassword = "iqcgngauxmqzhvom"; // Mật khẩu ứng dụng 16 ký tự viết liền
+                string appPassword = "iqcgngauxmqzhvom"; // Mật khẩu ứng dụng 16 ký tự cố định
 
                 var fromAddress = new MailAddress(senderEmail, "HỆ THỐNG QUẢN LÝ SV");
                 var toAddress = new MailAddress(targetEmail);
 
                 string subject = "Mã xác thực hệ thống - OTP Code";
-                string body = $"Mã OTP xác thực mới của bạn là: {otpCode}\nLưu ý: Mã này chỉ có hiệu lực trong vòng 5 phút.";
+                string body = $"Mã OTP xác thực mới của bạn là: {otpCode}\nLưu ý: Mã này chỉ có hiệu lực trong vòng 5  phút.";
 
                 SmtpClient smtp = new SmtpClient();
                 smtp.Host = "smtp.gmail.com";

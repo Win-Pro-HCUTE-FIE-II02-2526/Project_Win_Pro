@@ -31,7 +31,7 @@ namespace QUAN_LY_SINH_VIEN
                 MessageBox.Show("Vui lòng nhập đầy đủ Tài khoản và Mật khẩu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            
+
             // Kiểm tra xem đã chọn Vai trò trong ComboBox chưa
             if (cbo_Role.SelectedIndex == -1)
             {
@@ -76,24 +76,20 @@ namespace QUAN_LY_SINH_VIEN
                 {
                     DataRow row = table.Rows[0];
 
-                    // Lấy chính xác quyền được lưu trong cơ sở dữ liệu để chuyển tiếp sang f_main
+                    // Lấy chính xác quyền được lưu trong cơ sở dữ liệu dưới dạng số nguyên
                     int finalPosition = Convert.ToInt32(row["Position"]);
 
                     // Kiểm tra ID thông minh dựa vào bảng dữ liệu (HR dùng MSGV, Login dùng Id)
                     int userId = (finalPosition == 2) ? Convert.ToInt32(row["MSGV"]) : Convert.ToInt32(row["Id"]);
 
-                    string roleLabel = "Student";
-                    if (finalPosition == 0) roleLabel = "Admin";
-                    else if (finalPosition == 2) roleLabel = "HR";
-
                     // Đọc đúng cột Username của từng bảng (HR viết thường, Login viết hoa chữ N)
                     string currentUsername = (finalPosition == 2) ? row["Username"].ToString() : row["UserName"].ToString();
 
-                    // 3. Lưu thông tin phiên đăng nhập vào lớp toàn cục Globals
+                    // 3. Lưu thông tin phiên đăng nhập vào lớp toàn cục Globals (Đã đồng bộ truyền finalPosition kiểu int)
                     Globals.SetGlobalUserInfo(
                         userId,
                         currentUsername,
-                        roleLabel,
+                        finalPosition, // Truyền trực tiếp số nguyên 0, 1 hoặc 2 vào bộ nhớ toàn cục
                         row["Email"].ToString()
                     );
 
@@ -108,7 +104,7 @@ namespace QUAN_LY_SINH_VIEN
                 {
                     // Đưa ra thông báo lỗi chi tiết theo từng nhóm vai trò đang chọn
                     string errorMsg = "Tài khoản/Mật khẩu không chính xác hoặc tài khoản của bạn đang chờ phê duyệt!";
-                    if (selectedRole == "Quản trị viên")
+                    if (selectedRole == "Quản trị viên" || selectedRole == "Admin")
                     {
                         errorMsg = "Tài khoản hoặc Mật khẩu Quản trị viên không chính xác!";
                     }
@@ -129,20 +125,20 @@ namespace QUAN_LY_SINH_VIEN
                 // Cấu hình ComboBox khi form load lên để tránh bị trống
                 if (cbo_Role.Items.Count > 0)
                 {
-                    cbo_Role.SelectedIndex = 0; // Tự động chọn dòng đầu tiên (Sinh viên)
+                    cbo_Role.SelectedIndex = 0; // Tự động chọn dòng đầu tiên
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi load ảnh hệ thống: " + ex.Message);
+                MessageBox.Show("Lỗi khởi tạo hệ thống: " + ex.Message);
             }
         }
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             // Xác định quyền truyền sang Form Đăng ký: 
-            // Nếu ComboBox đang chọn "Nhân sự HR" thì truyền quyền số 2, ngược lại mặc định truyền quyền số 1 (Student)
-            int registerPosition = (cbo_Role.Text == "Nhân sự HR") ? 2 : 1;
+            // Nếu ComboBox đang chọn "HR" hoặc "Nhân sự HR" thì truyền quyền số 2, ngược lại mặc định truyền quyền số 1 (Student)
+            int registerPosition = (cbo_Role.Text == "HR" || cbo_Role.Text == "Nhân sự HR") ? 2 : 1;
 
             f_Register fRegister = new f_Register(registerPosition);
             fRegister.Show();
